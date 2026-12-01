@@ -164,6 +164,11 @@ body .btn:hover {
   display: none;
 }
 
+.drawer-brand,
+.drawer-join {
+  display: none;
+}
+
 /* OVERLAY */
 .overlay {
   position: fixed;
@@ -252,11 +257,53 @@ body .btn:hover {
 
   .drawer-header {
     position: absolute;
-    top: 20px;
-    right: 24px;
+    top: 16px;
+    left: 20px;
+    right: 16px;
     width: auto;
     display: flex;
-    justify-content: flex-end;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .drawer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: #111;
+    text-decoration: none;
+  }
+
+  .drawer-brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .drawer-brand span {
+    font-family: "Shippori Mincho", serif;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .drawer-join {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    list-style: none;
+  }
+
+  .drawer-join .header-donate-button {
+    display: flex;
+    width: 100%;
+  }
+
+  .drawer-join .btn {
+    width: 100%;
   }
 
   .header-nav-container li {
