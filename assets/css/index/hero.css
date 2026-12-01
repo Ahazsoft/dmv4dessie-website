@@ -196,8 +196,8 @@
   .hero-section {
     width: 100%;
     flex-direction: column;
-    gap: 240px;
-    z-index: -5;
+    gap: 24px;
+    z-index: auto;
   }
   .hero-section-descriptions {
     max-width: 100%;
@@ -222,9 +222,16 @@
     margin-top: 10px;
   }
 
+  .hero-section-descriptions-bottom {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 8px;
+  }
+
   .hero-section-images {
-    margin-top: -50px;
+    margin-top: 16px;
     width: 100%;
+    z-index: 1;
   }
 
   .hero-section-images .bg-shape {

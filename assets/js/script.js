@@ -19,6 +19,10 @@ function injectHeader() {
     <!-- DRAWER NAV -->
     <ul class="header-nav-container" id="navMenu">
         <div class="drawer-header">
+            <a class="drawer-brand" href="index.html">
+                <img src="assets/images/Logo.png" alt="DMV For Dessie" />
+                <span>DMV For Dessie</span>
+            </a>
             <button class="close-btn" id="closeBtn" aria-label="Close menu">
                 <svg class="close-icon" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
                     <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
@@ -32,9 +36,14 @@ function injectHeader() {
          <li><a href="donation.html" class="navlinks">Donation</a></li>
 
         <li><a href="contact.html" class="navlinks">Contact</a></li>
+        <li class="drawer-join">
+            <a href="form/index.html" class="header-donate-button">
+                <button class="btn" type="button">Join Now</button>
+            </a>
+        </li>
     </ul>
 
-    <a href="https://dmvfor-dessie.org/form/index.html" class="header-donate-button">
+    <a href="form/index.html" class="header-donate-button">
         <button class="btn" id="donate-button">Join Now</button>
     </a>
 `;
@@ -84,8 +93,9 @@ function injectFooter() {
             <div class="footer-container-top-right-title" style="font-family: Work Sans">Contacts</div>
             <div class="footer-container-top-right-addresses">
                 <p style="font-family: Work Sans">4324 Georgia an Nw Washington DC 20011</p>
-                <p style="font-family: Work Sans">contact_us@dmvfordessie.org</p>
+                <p style="font-family: Work Sans">contact_us@dmvfor-dessie.org</p>
                 <p style="font-family: Work Sans">+1 (571) 622-9455</p>
+                <p style="font-family: Work Sans">dmvfor-dessie.org</p>
             </div>
         </div>
     </div>

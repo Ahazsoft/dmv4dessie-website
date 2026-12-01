@@ -11,8 +11,11 @@ body .contact-info-description-top h2 {
 }
 
 body .about-hero-description-bottom > h2 {
-  font-size: 22px !important;
+  font-family: Inter, sans-serif !important;
+  font-size: 1rem !important;
   font-weight: 400 !important;
+  letter-spacing: normal !important;
+  line-height: 1.7 !important;
   color: #7a7a7a !important;
 }
 
@@ -469,7 +472,9 @@ body .donors-section-subtitle-container h3 {
   }
 
   body .about-hero-description-bottom > h2 {
-    font-size: 20px !important;
+    font-family: Inter, sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
   }
 
   body .bottom-container-contact-texts h2 {
@@ -559,7 +564,9 @@ body .donors-section-subtitle-container h3 {
   }
 
   body .about-hero-description-bottom > h2 {
-    font-size: 18px !important;
+    font-family: Inter, sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
   }
 
   body .bottom-container-contact-texts h2,
@@ -1043,7 +1050,13 @@ body .donors-section-subtitle-container h3 {
 
 @media (max-width: 600px) {
   .hero-section {
-    gap: 8px;
+    gap: 24px;
+  }
+
+  .hero-section-descriptions-bottom {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 12px;
   }
 
   .about-hero-description-bottom-container {
@@ -1124,7 +1137,8 @@ body .donors-section-subtitle-container h3 {
   }
 
   .hero-section-images {
-    margin-top: -96px !important;
+    margin-top: 16px !important;
+    z-index: 1;
   }
 }
 /* Tablet layouts: show the primary image as a single, full-width image. */

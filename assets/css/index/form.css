@@ -122,6 +122,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  text-decoration: none;
   flex: 0 0 160px;
   height: 64px;
   border: 1px solid #ddd;
