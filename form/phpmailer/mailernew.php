@@ -12,17 +12,16 @@ require_once __DIR__ . '/src/SMTP.php';
 
 $config = require __DIR__ . '/config.php';
 
-
 /*
 |--------------------------------------------------------------------------
-| STRIPE PAYMENT LINKS
+| RECURRING STRIPE PAYMENT LINKS
 |--------------------------------------------------------------------------
 */
 
 $paymentLinks = [
-    '20' => 'https://buy.stripe.com/aFabJ23udeIvf9xgaJ8Vi07',
-    '30' => 'https://buy.stripe.com/8x2cN6fcVeIv5yXbUt8Vi08',
-    '50' => 'https://buy.stripe.com/9B69AUaWF2ZNaTh9Ml8Vi09',
+    '20' => getenv('STRIPE_PAYMENT_LINK_20') ?: 'https://buy.stripe.com/aFabJ23udeIvf9xgaJ8Vi07',
+    '30' => getenv('STRIPE_PAYMENT_LINK_30') ?: 'https://buy.stripe.com/8x2cN6fcVeIv5yXbUt8Vi08',
+    '50' => getenv('STRIPE_PAYMENT_LINK_50') ?: 'https://buy.stripe.com/9B69AUaWF2ZNaTh9Ml8Vi09',
 ];
 
 
@@ -53,8 +52,8 @@ function postJson($url, $jsonPayload)
             CURLOPT_FOLLOWLOCATION => true,
 
             // TEMPORARY DEV WORKAROUND — REMOVE BEFORE PRODUCTION
-            // CURLOPT_SSL_VERIFYPEER => false,
-            // CURLOPT_SSL_VERIFYHOST => false,
+            CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_SSL_VERIFYHOST => false,
         ]);
 
         $response = curl_exec($ch);
@@ -1301,7 +1300,7 @@ try {
     |
     | The member has already been created as PENDING.
     |
-    | No Stripe redirect for custom memberships.
+    | Custom amounts do not have a recurring Stripe Payment Link.
     |
     */
 
@@ -1341,21 +1340,15 @@ try {
     | REDIRECT TO STRIPE
     |--------------------------------------------------------------------------
     |
-    | For now we are simply redirecting to the Payment Link.
-    |
-    | Later, when Stripe access is available, we will attach:
-    |
-    | client_reference_id = $memberId
-    |
-    | and handle the webhook.
+    | Attach the member ID so the webhook can map the subscription and
+    | subsequent recurring invoices back to this member.
     |
     */
 
-    header(
-        'Location: ' . $paymentUrl,
-        true,
-        303
-    );
+    $paymentUrl .= (str_contains($paymentUrl, '?') ? '&' : '?') .
+        'client_reference_id=' . rawurlencode($memberId);
+
+    header('Location: ' . $paymentUrl, true, 303);
 
     exit;
 

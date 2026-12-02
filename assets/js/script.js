@@ -101,7 +101,7 @@ function injectFooter() {
     </div>
     <div class="footer-container-copyright">
         <p style="font-family: Work Sans">
-            Copyright &copy; Dmv For Dessie | Powered By <a href="https://www.ahaz.io/" style="color: #57B3E5">Ahaz Solutions</a>          
+            Copyright &copy; Dmv For Dessie | Powered By <a href="https://ahaz.io/" style="color: #57B3E5">Ahaz Software Solutions</a>          
         </p>
     </div>
 `;
